@@ -1,68 +1,159 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# SweetBite Bakery Booking System
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+SweetBite Bakery is a Laravel-based bakery order management application. It provides a public ordering form and a simple order management interface for viewing, updating, and deleting submitted orders.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Submit bakery and event order requests
+- Record customer contact, pickup, delivery, and budget details
+- Select products, flavours, sizes, and serving quantities
+- View submitted orders
+- Edit existing orders
+- Delete orders
+- Responsive Bootstrap-based interface
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 7.3+ or PHP 8.0+
+- Laravel 8
+- MySQL
+- Blade templates
+- Bootstrap 5
+- Laravel Mix
 
-## Learning Laravel
+## Routes
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Method | URL | Description |
+|---|---|---|
+| `GET` | `/` | Bakery home page |
+| `POST` | `/save` | Save a submitted order |
+| `GET` | `/order` | List submitted orders |
+| `GET` | `/admin/{id}` | Open an order for editing |
+| `PATCH` | `/update/{id}` | Update an existing order |
+| `DELETE` | `/delete/{id}` | Delete an existing order |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requirements
 
-## Laravel Sponsors
+- PHP 7.3 or 8.0
+- Composer
+- Node.js and npm
+- MySQL or another Laravel-supported database
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Installation
 
-### Premium Partners
+1. Clone or download the repository and open its root directory.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+```bash
+cd Tourism_booking_system-main
+```
 
-## Contributing
+2. Install PHP dependencies.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+3. Create the local environment file.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+On Windows Command Prompt, use:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bat
+copy .env.example .env
+```
+
+4. Generate the Laravel application key.
+
+```bash
+php artisan key:generate
+```
+
+5. Configure MySQL in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sweetbite
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the `sweetbite` database in MySQL before continuing.
+
+6. Run the database migrations.
+
+```bash
+php artisan migrate
+```
+
+7. Install front-end dependencies and build assets.
+
+```bash
+npm install
+npm run dev
+```
+
+8. Start the Laravel development server.
+
+```bash
+php artisan serve
+```
+
+The application will be available at `http://127.0.0.1:8000`.
+
+## Database
+
+The main `orders` table stores customer and order information such as:
+
+- Customer name, phone number, email, and WhatsApp
+- Event and order type
+- Pickup date and time
+- Delivery location
+- Product, flavour, size, and servings
+- Budget, cake message, and design details
+
+The migration is located at:
+
+```text
+database/migrations/2025_11_06_141729_create_orders_table.php
+```
+
+## Testing
+
+Run the PHPUnit test suite with:
+
+```bash
+php artisan test
+```
+
+Or:
+
+```bash
+vendor/bin/phpunit
+```
+
+## Project Structure
+
+```text
+app/Http/Controllers/  HTTP controllers
+app/Models/            Eloquent models
+database/migrations/   Database migrations
+resources/views/       Blade pages
+routes/web.php         Web routes
+public/                Public assets
+tests/                 Automated tests
+```
+
+## Notes
+
+- The existing implementation does not include authentication or authorization. Admin routes should be protected before deploying to a production environment.
+- Review and normalize form field names between Blade views, the `Order` model, the controller, and the migration before adding or editing order fields.
+- External Bootstrap and Bootstrap Icons assets are loaded by the Blade templates from CDNs.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# Tourism_booking_system
->>>>>>> 5ba7b89bee920bfc9712245344814dc155fd39ca
+This project uses Laravel under the MIT license. Project-specific licensing can be added here if one is selected.
